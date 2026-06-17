@@ -15,9 +15,10 @@ from django.utils.encoding import force_bytes
 from django.contrib.auth.tokens import default_token_generator
 from django.core.mail import EmailMessage
 
+
 from cart.views import *
 from cart.models import Cart, CartItem
-
+import requests
 
 # Create your views here.
 def register(request):
@@ -62,14 +63,60 @@ def login(request):
         password = request.POST.get('password')
         user=auth.authenticate(request,username=email,password=password)
         if user is not None:
+            try:
+                cart = Cart.objects.filter(cart_id=cart_id(request)).first()
+                is_cart_item_exists=CartItem.objects.filter(cart=cart).exists()
+                if is_cart_item_exists:
+                    cart_item=CartItem.objects.filter(cart=cart)
+                    product_variation=[]
+                    for item in cart_item:
+                        variation=item.variations.all()
+                        product_variation.append(list(variation))
+                    ex_var_list=[]
+                    id=[]
+                    cart_item = CartItem.objects.filter(user=user)
+                    for item in cart_item:
+                        existingvariation=item.variations.all()
+                        ex_var_list.append(list(existingvariation))
+                        id.append(item.id)
+
+                    for pr in product_variation:
+                        if pr in ex_var_list:
+                            index=ex_var_list.index(pr)
+                            itemid=id[index]
+                            item=CartItem.objects.get(id=itemid)
+                            item.quantity=item.quantity+1
+                            item.user=user
+                            item.save()
+                        else:
+                            cart_item=CartItem.objects.get(cart=cart)
+                            for item in cart_item:
+                                item.user=user
+                                item.save()
+
+
+
+                        # item.user=user
+                        # item.save()
+            except(TypeError, ValueError, OverflowError, Account.DoesNotExist):
+                pass
+
             auth.login(request,user)
             messages.success(request,"Successfully logged in")
-            return redirect("index")
+            url=request.META.get('HTTP_REFERER')
+            try:
+                query= requests.utils.urlparse(url).query
+                params=dict(x.split('=') for x in query.split('&'))
+                if 'next' in params:
+                    nextpage=params['next']
+                    return redirect(nextpage)
+            except:
+                return redirect("dashboard")
         else:
             messages.error(request,"Invalid Credentials")
             return redirect('login')
     return render(request,"accounts/login.html")
-@login_required(login_url='login')
+@login_required(login_url='accounts/login')
 def logout(request):
     auth.logout(request)
     messages.success(request, "Successfully logged out")
@@ -92,7 +139,7 @@ def activate(request, uidb64, token):
         messages.error(request, 'Invalid activation link')
         return redirect('register')
 
-@login_required(login_url='login')
+@login_required(login_url='accounts/login')
 def dashboard(request):
     return render(request,"accounts/dashboard.html")
 

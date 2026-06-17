@@ -66,6 +66,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "category.context_processor.menu_list",
+                "cart.context_processor.counter",
             ],
         },
     },
@@ -150,7 +151,7 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_HOST_USER = 'pawarvighnesh2006@gmail.com'
-EMAIL_HOST_PASSWORD = ''  # The 16-character App Password
+EMAIL_HOST_PASSWORD = 'dggj crbv aqjq qiss'  # The 16-character App Password
 
 EMAIL_USE_TLS =True
 
