@@ -9,25 +9,21 @@
 
 <title>GreatKart | One of the Biggest Online Shopping Platform</title>
 
-<!-- Favicon -->
 <link href="{% static 'images/favicon.ico' %}" rel="shortcut icon" type="image/x-icon">
 
-<!-- jQuery -->
 <script src="{% static 'js/jquery-2.0.0.min.js' %}" type="text/javascript"></script>
 
-<!-- Bootstrap -->
 <script src="{% static 'js/bootstrap.bundle.min.js' %}" type="text/javascript"></script>
 <link href="{% static 'css/bootstrap.css' %}" rel="stylesheet" type="text/css"/>
 
-<!-- Font Awesome -->
 <link href="{% static 'fonts/fontawesome/css/all.min.css' %}" type="text/css" rel="stylesheet">
 
-<!-- Custom CSS -->
 <link href="{% static 'css/ui.css' %}" rel="stylesheet" type="text/css"/>
 <link href="{% static 'css/responsive.css' %}" rel="stylesheet" media="only screen and (max-width: 1200px)" />
 
-<!-- Custom JS -->
 <script src="{% static 'js/script.js' %}" type="text/javascript"></script>
+
+<script src="https://www.paypal.com/sdk/js?client-id=BAALvhnZaMGLUxPB6F69vADvu4qIp0BqGi54gImfmnKRkk6busUFHnJO4YuDMhz6uet8C-5u-cizNuEcGc&currency=USD"></script>
 
 <script type="text/javascript">
 $(document).ready(function() {
@@ -38,10 +34,10 @@ $(document).ready(function() {
 </head>
 <body>
 
-<!--navbar-->
 <div class="container">
-{% include "includes/navbar.html" %}
-    </div>
+    {% include "includes/navbar.html" %}
+</div>
+
 <section class="header-main border-bottom">
 <div class="container">
 <div class="row align-items-center">
@@ -58,10 +54,9 @@ $(document).ready(function() {
 <i class="fa fa-bars"></i> All category
 </button>
 <div class="dropdown-menu">
-
-	{% for category in links %}
-<a class="dropdown-item" href="{{ category.get_url }}">{{ category.category_name }}</a>
-	{% endfor %}
+    {% for category in links %}
+        <a class="dropdown-item" href="{{ category.get_url }}">{{ category.category_name }}</a>
+    {% endfor %}
 </div>
 </div>
 </div>
@@ -81,8 +76,8 @@ $(document).ready(function() {
 
 <div class="col-lg-3 col-sm-6 col-8">
 <div class="d-flex justify-content-end">
-<div class="widget-header">
-	{% if user.id is None %}
+    <div class="widget-header">
+        {% if user.id is None %}
           <div class="widget-header">
             <small class="title text-muted">Welcome guest!</small>
             <div>
@@ -90,7 +85,7 @@ $(document).ready(function() {
               <a href="{% url 'register' %}"> Register</a>
             </div>
           </div>
-          {% else %}
+        {% else %}
           <div class="widget-header">
             <small class="title text-muted">Welcome {{user.first_name}}!</small>
             <div>
@@ -98,8 +93,8 @@ $(document).ready(function() {
               <a href="{% url 'logout' %}"> Logout</a>
             </div>
           </div>
-          {% endif %}
-</div>
+        {% endif %}
+    </div>
 </div>
 
 <a href="{% url 'cart' %}" class="widget-header pl-3 ml-3">
@@ -115,9 +110,11 @@ $(document).ready(function() {
 </div>
 </section>
 
-{% block  content %}
-
+{% block content %}
 {% endblock %}
+
 <div class="container">
-{% include "includes/footer.html" %}
+    {% include "includes/footer.html" %}
 </div>
+</body>
+</html>
